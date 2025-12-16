@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 6.8 Teacher's Guide: You Know More Than You Think</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-height: 1600px;
+            overflow-y: auto;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 15px 15px 0 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .header .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+        
+        .lesson-type {
+            display: inline-block;
+            background: rgba(255,255,255,0.25);
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+        
+        .nav-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.4);
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+        
+        .nav-btn:hover {
+            background: rgba(255,255,255,0.35);
+            transform: translateY(-1px);
+        }
+        
+        .print-btn {
+            background: rgba(255,255,255,0.9);
+            color: #764ba2;
+            font-weight: 600;
+        }
+        
+        .print-btn:hover {
+            background: white;
+        }
+        
+        .content {
+            padding: 25px;
+        }
+        
+        .section {
+            margin-bottom: 25px;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .section-header {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 15px 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .section-header:hover {
+            background: linear-gradient(135deg, #96e6a1 0%, #d4fc79 100%);
+        }
+        
+        .section-header::after {
+            content: '▼';
+            font-size: 0.8rem;
+            transition: transform 0.3s;
+        }
+        
+        .section.collapsed .section-header::after {
+            transform: rotate(-90deg);
+        }
+        
+        .section.collapsed .section-content {
+            display: none;
+        }
+        
+        .section-content {
+            padding: 20px;
+            background: #fafafa;
+        }
+        
+        h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        h3 {
+            color: #764ba2;
+            margin: 20px 0 10px 0;
+            font-size: 1.1rem;
+        }
+        
+        h4 {
+            color: #f5576c;
+            margin: 15px 0 8px 0;
+            font-size: 1rem;
+        }
+        
+        p {
+            line-height: 1.7;
+            color: #444;
+            margin-bottom: 12px;
+        }
+        
+        ul, ol {
+            margin: 10px 0 15px 25px;
+            line-height: 1.8;
+            color: #444;
+        }
+        
+        li {
+            margin-bottom: 5px;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, #fff9c4 0%, #ffe082 100%);
+            border-left: 4px solid #ff9800;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .tip-box {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .warning-box {
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd9 100%);
+            border-left: 4px solid #e91e63;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .celebration-box {
+            background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
+            border-left: 4px solid #9c27b0;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .science-box {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border-left: 4px solid #4caf50;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .timeline {
+            background: #f5f5f5;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        .timeline-item {
+            display: flex;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #ddd;
+        }
+        
+        .timeline-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .timeline-time {
+            min-width: 80px;
+            font-weight: 600;
+            color: #667eea;
+        }
+        
+        .timeline-content {
+            flex: 1;
+        }
+        
+        .script-box {
+            background: #263238;
+            color: #aed581;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+        
+        .script-label {
+            color: #4fc3f7;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 8px;
+        }
+        
+        .materials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 15px 0;
+        }
+        
+        .material-card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 15px;
+        }
+        
+        .material-card h4 {
+            margin-top: 0;
+        }
+        
+        .rubric-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.9rem;
+        }
+        
+        .rubric-table th, .rubric-table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        
+        .rubric-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .rubric-table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        
+        .party-idea {
+            background: linear-gradient(135deg, #ffe0b2 0%, #ffcc80 100%);
+            border: 2px dashed #ff9800;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+        
+        .party-idea h4 {
+            color: #e65100;
+            margin-top: 0;
+        }
+
+        .meeno-box {
+            background: linear-gradient(135deg, #b2ebf2 0%, #80deea 100%);
+            border: 2px dashed #00bcd4;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+        
+        .meeno-box h4 {
+            color: #006064;
+            margin-top: 0;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9rem;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                max-height: none;
+                box-shadow: none;
+                border-radius: 0;
+            }
+            
+            .header {
+                position: relative;
+                border-radius: 0;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            
+            .nav-buttons {
+                display: none;
+            }
+            
+            .section {
+                break-inside: avoid;
+            }
+            
+            .section.collapsed .section-content {
+                display: block;
+            }
+            
+            .section-header::after {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 1.4rem;
+            }
+            
+            .materials-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-buttons {
+                gap: 5px;
+            }
+            
+            .nav-btn {
+                font-size: 0.7rem;
+                padding: 5px 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Lesson 6.8: You Know More Than You Think</h1>
+            <p class="subtitle">Consolidation Through Articulation</p>
+            <span class="lesson-type">Discussion Day (Celebration)</span>
+            
+            <div class="nav-buttons">
+                <a href="#overview" class="nav-btn">Overview</a>
+                <a href="#objectives" class="nav-btn">Objectives</a>
+                <a href="#materials" class="nav-btn">Materials</a>
+                <a href="#celebration" class="nav-btn">Celebration</a>
+                <a href="#timeline" class="nav-btn">Timeline</a>
+                <a href="#script" class="nav-btn">Script</a>
+                <a href="#facilitation" class="nav-btn">Facilitation</a>
+                <a href="#discussion" class="nav-btn">Discussion</a>
+                <a href="#assessment" class="nav-btn">Assessment</a>
+                <a href="#challenges" class="nav-btn">Challenges</a>
+                <button class="nav-btn print-btn" onclick="window.print()">Print Guide</button>
+            </div>
+        </div>
+        
+        <div class="content">
+            <!-- Overview Section -->
+            <div class="section" id="overview">
+                <div class="section-header">
+                    <span>Overview & Learning Science Foundation</span>
+                </div>
+                <div class="section-content">
+                    <h2>The Pedagogical Purpose</h2>
+                    <p>This lesson is built on a core principle from learning science: <strong>input is only half the process</strong>. Students have spent weeks reading, listening, discussing, and experimenting. They've been introduced to concepts. But introduction is not consolidation.</p>
+                    
+                    <div class="science-box">
+                        <h4>The Science Behind This Lesson</h4>
+                        <p>Research summarized in <em>Make It Stick: The Science of Successful Learning</em> (Brown, Roediger, McDaniel) identifies a critical distinction:</p>
+                        <ul>
+                            <li><strong>Input</strong> (reading, listening, watching) introduces ideas to short-term memory</li>
+                            <li><strong>Output</strong> (explaining, applying, articulating) consolidates ideas into long-term memory</li>
+                        </ul>
+                        <p>When students try to explain something and struggle for words—a process called <em>circumlocution</em>—they are actively building neural connections. The struggle is not a sign of failure; it's the mechanism of learning.</p>
+                        <p><strong>Key insight:</strong> When learning feels easy, forgetting is easy too. The difficulty of articulation is what makes understanding durable.</p>
+                    </div>
+                    
+                    <h3>Why This Lesson Matters Now</h3>
+                    <p>This lesson precedes the Unit C exam (Chapters 5 and 6). But it's not "test prep" in the cramming sense. Instead, it gives students the opportunity to discover what they actually know versus what they think they know—a process called <strong>calibration</strong>.</p>
+                    
+                    <p>Students will likely discover gaps they didn't know existed. This is good news: better to find the gaps now than on the exam. And the act of struggling to articulate—then being corrected or helped by a partner—is itself the most effective form of review.</p>
+                    
+                    <div class="celebration-box">
+                        <h4>The Celebration Frame</h4>
+                        <p>This lesson has a deliberately festive atmosphere. Students have learned concepts that most adults have never encountered. They deserve to celebrate that—and the celebration creates the psychological safety needed for productive struggle.</p>
+                        <p>When mistakes are expected and even welcomed, students can take risks. That's when real learning happens.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Learning Objectives Section -->
+            <div class="section" id="objectives">
+                <div class="section-header">
+                    <span>Learning Objectives</span>
+                </div>
+                <div class="section-content">
+                    <p>By the end of this lesson, students will be able to:</p>
+                    <ol>
+                        <li><strong>Articulate key concepts</strong> from Chapters 5 and 6 in ordinary language without relying on notes</li>
+                        <li><strong>Identify gaps</strong> between internal understanding and external explanation through partner practice</li>
+                        <li><strong>Experience calibration</strong>—discovering what they actually know versus what they thought they knew</li>
+                        <li><strong>Revise and strengthen</strong> their explanations based on partner feedback</li>
+                        <li><strong>Recognize the practical value</strong> of their understanding for everyday conversations</li>
+                    </ol>
+                    
+                    <div class="tip-box">
+                        <h4>Hidden Curriculum</h4>
+                        <p>Students are also learning a transferable skill: how to learn effectively. The consolidation process they practice here applies to any subject. Consider making this explicit: "This technique—explaining without notes, getting feedback, revising—works for any class you'll ever take."</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Materials Section -->
+            <div class="section" id="materials">
+                <div class="section-header">
+                    <span>Materials Needed</span>
+                </div>
+                <div class="section-content">
+                    <div class="materials-grid">
+                        <div class="material-card">
+                            <h4>Required</h4>
+                            <ul>
+                                <li>Student lesson guide (Lesson 6.8)</li>
+                                <li>Field journals</li>
+                                <li>Writing materials</li>
+                                <li>Partner pairing plan</li>
+                            </ul>
+                        </div>
+                        <div class="material-card">
+                            <h4>Recommended</h4>
+                            <ul>
+                                <li>Timer (visible to class)</li>
+                                <li>Whiteboard for tracking discussion themes</li>
+                                <li>Concept list from Chapters 5 & 6 (posted)</li>
+                            </ul>
+                        </div>
+                        <div class="material-card">
+                            <h4>Celebration Elements</h4>
+                            <ul>
+                                <li>Party hats (one per student)</li>
+                                <li>Markers for "Meeno" faces</li>
+                                <li>Light refreshments (optional)</li>
+                                <li>Festive music for transitions</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Celebration Ideas Section -->
+            <div class="section" id="celebration">
+                <div class="section-header">
+                    <span>Creating the Party Atmosphere</span>
+                </div>
+                <div class="section-content">
+                    <p>The "party" framing serves a pedagogical purpose: it signals that this is a celebration of learning, not an evaluation. When students feel safe, they take risks. When they take risks, they discover their gaps. When they discover their gaps, they learn.</p>
+                    
+                    <div class="party-idea">
+                        <h4>Option 1: Party Hats</h4>
+                        <p>Have party hats available. The student who is explaining wears the hat during their turn. This sounds silly—and that's the point.</p>
+                        <p><strong>Why it works:</strong> The absurdity of wearing a party hat while explaining feedback loops defuses anxiety. You can't take yourself too seriously in a party hat. And when mistakes happen, the hat signals: this is celebration, not judgment.</p>
+                        <p><strong>Logistics:</strong> Inexpensive cone-style party hats work fine. Students can decorate them if you have extra time. The hat passes to the new explainer when roles switch.</p>
+                    </div>
+                    
+                    <div class="meeno-box">
+                        <h4>Option 2: Meet "Meeno" or "Meena"</h4>
+                        <p>This option is more elaborate but highly memorable:</p>
+                        <ol>
+                            <li>Student draws upside-down eyes and nose on their chin with washable markers. They might add a mustache or eyelashes</li>
+                            <li>Partner uses their smartphone to film the explanation—close-up on the chin/mouth only</li>
+                            <li>When played back upside-down, the chin becomes a talking face: "Meeno" or "Meena"</li>
+                        </ol>
+                        <p><strong>Why it works:</strong> Meeno/a is the one explaining the concept, not the student. This removes ego entirely. Students can watch their own explanation played back, which provides a powerful form of calibration—they hear themselves articulate (or struggle to articulate) the idea.</p>
+                        <p><strong>Logistics:</strong> Students need smartphones. Allow extra time. Have makeup wipes available for cleanup. Some students may prefer the party hat option—offer choice.</p>
+                    </div>
+                    
+                    <div class="tip-box">
+                        <h4>Other Celebration Elements</h4>
+                        <ul>
+                            <li><strong>Music:</strong> Play upbeat music during transitions and the initial drafting period</li>
+                            <li><strong>Refreshments:</strong> If possible, have simple snacks available—this signals "party" not "exam"</li>
+                            <li><strong>Language:</strong> Use celebration language throughout: "You've earned this" / "Look how much you know" / "This is what experts feel like"</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Timeline Section -->
+            <div class="section" id="timeline">
+                <div class="section-header">
+                    <span>Detailed Timeline (50 minutes)</span>
+                </div>
+                <div class="section-content">
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-time">0:00–5:00</div>
+                            <div class="timeline-content">
+                                <strong>Opening: "Today is Different"</strong><br>
+                                Set the celebration frame. Introduce consolidation. Distribute party hats if using.
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">5:00–8:00</div>
+                            <div class="timeline-content">
+                                <strong>Taking Stock</strong><br>
+                                Students silently review the concept questions. No notes. They notice what they could explain.
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">8:00–10:00</div>
+                            <div class="timeline-content">
+                                <strong>Step 1: Choose Your Concept</strong><br>
+                                Students select one concept from Chapter 5 or 6. Quick choice—don't overthink.
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">10:00–16:00</div>
+                            <div class="timeline-content">
+                                <strong>Step 2: Draft Explanation</strong><br>
+                                Students write a brief explanation for a specific person they know. (6 minutes)
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">16:00–17:00</div>
+                            <div class="timeline-content">
+                                <strong>Step 3: Hide Written Explanation</strong><br>
+                                Notes away. Brief—just ensure compliance.
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">17:00–32:00</div>
+                            <div class="timeline-content">
+                                <strong>Step 4: Partner Practice</strong><br>
+                                Pairs take turns explaining (~7 min each, including debrief). Circulate and observe.
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">32:00–38:00</div>
+                            <div class="timeline-content">
+                                <strong>Step 5: Revise Explanation</strong><br>
+                                Students rewrite or refine based on what they discovered. (6 minutes)
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">38:00–47:00</div>
+                            <div class="timeline-content">
+                                <strong>Class Discussion</strong><br>
+                                Select 3-4 discussion questions. Focus on the experience of articulation and calibration.
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">47:00–50:00</div>
+                            <div class="timeline-content">
+                                <strong>Closing & Field Journal</strong><br>
+                                Introduce reflection prompts. Remind students of upcoming exam. Celebrate their work.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="warning-box">
+                        <h4>Time Management</h4>
+                        <p>The partner practice is the heart of this lesson—protect that time. If you're running short, cut discussion questions rather than partner practice time. Students can reflect on discussion questions in their field journals.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Opening Script Section -->
+            <div class="section" id="script">
+                <div class="section-header">
+                    <span>Opening Script</span>
+                </div>
+                <div class="section-content">
+                    <div class="script-box">
+                        <span class="script-label">TEACHER SCRIPT:</span>
+                        "Today is different. You've spent weeks learning concepts that most people—including most adults, including most professionals—have never encountered. Training data. Feedback loops. Conflicting definitions of fairness. The difference between being a customer and being a subject.
+                        <br><br>
+                        You've done the reading. You've done the labs. You've had the discussions. But there's still a key ingredient one can never have too much of: consolidation.
+                        <br><br>
+                        Consolidation is securing ideas into long-term memory. And here's the key: reading and listening are INPUT. They introduce you to ideas. But input alone doesn't make learning stick. What makes learning stick is OUTPUT—trying to express what you understand in your own words.
+                        <br><br>
+                        This feels harder than re-reading your notes. That's because it IS harder. And that's exactly why it works.
+                        <br><br>
+                        When learning feels easy, forgetting is easy too. The struggle is the point.
+                        <br><br>
+                        So today, we consolidate. And we do it in a party atmosphere. Because you've earned it. And because making mistakes is easier when we're celebrating."
+                    </div>
+                    
+                    <p>At this point, distribute party hats or introduce the Meeno activity if using.</p>
+                </div>
+            </div>
+            
+            <!-- Facilitation Guidance Section -->
+            <div class="section" id="facilitation">
+                <div class="section-header">
+                    <span>Facilitation Guidance</span>
+                </div>
+                <div class="section-content">
+                    <h3>During Partner Practice</h3>
+                    <p>Your role is to circulate, observe, and intervene only when needed. Look for:</p>
+                    
+                    <h4>Signs of Productive Struggle (Good!)</h4>
+                    <ul>
+                        <li>Student pausing to find words</li>
+                        <li>Student saying "wait, let me try that again"</li>
+                        <li>Partner asking clarifying questions</li>
+                        <li>Laughter at the difficulty (healthy!)</li>
+                    </ul>
+                    
+                    <h4>Signs That Intervention May Help</h4>
+                    <ul>
+                        <li>Student completely frozen (gently prompt: "What's one thing you remember about this concept?")</li>
+                        <li>Partner not engaging (remind them: "Your job is to interrupt when you're confused")</li>
+                        <li>Student reading from notes (they may have forgotten Step 3—kindly redirect)</li>
+                        <li>Pair finished very quickly (probe: "Did you find any gaps? Tell me about them.")</li>
+                    </ul>
+                    
+                    <h4>Helpful Prompts for Stuck Students</h4>
+                    <ul>
+                        <li>"If you had to explain just ONE thing about this concept, what would it be?"</li>
+                        <li>"What's an example that comes to mind?"</li>
+                        <li>"Pretend I'm your younger sibling. I just asked: 'What's [concept]?' Go."</li>
+                        <li>"You don't have to be perfect. Start anywhere."</li>
+                    </ul>
+                    
+                    <div class="highlight-box">
+                        <h4>Key Phrase to Use Throughout</h4>
+                        <p>"The struggle is the learning. If this were easy, it wouldn't be working."</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Discussion Facilitation Section -->
+            <div class="section" id="discussion">
+                <div class="section-header">
+                    <span>Discussion Facilitation</span>
+                </div>
+                <div class="section-content">
+                    <p>Choose 3-4 of these questions based on time. The goal is to help students reflect on the experience of articulation—not to re-teach concepts.</p>
+                    
+                    <h4>1. The Language Problem</h4>
+                    <p><em>"Which concepts were hardest to explain without technical terms?"</em></p>
+                    <p>This surfaces how much specialized vocabulary they've acquired—and how hard it is to translate. Celebrate that they know terms most people don't, while noting the skill of translation.</p>
+                    
+                    <h4>2. Behavior vs. Definition</h4>
+                    <p><em>"Some ideas are easier to explain by describing what happens rather than defining what something is. Which concepts worked that way?"</em></p>
+                    <p>This helps students recognize that explaining process/behavior is often more effective than explaining definition/label. Feedback loops, for example, are easier to show than define.</p>
+                    
+                    <h4>3. The Prediction Puzzle (Chapter 5)</h4>
+                    <p><em>"When explaining why AI predictions sometimes fail—or why high confidence doesn't guarantee accuracy—what made that hard to put into words?"</em></p>
+                    <p>This brings Chapter 5 concepts into the discussion. Students often find the probability/confidence distinction slippery to articulate.</p>
+                    
+                    <h4>4. Gaps Revealed</h4>
+                    <p><em>"Did any partner questions expose a gap between what you understood internally and what you could explain clearly?"</em></p>
+                    <p>This is the calibration moment. Normalize that finding gaps is success, not failure: "That's exactly what this exercise is for."</p>
+                    
+                    <h4>5. The Invisibility Problem</h4>
+                    <p><em>"Why do people tend to interpret algorithmic decisions as personal judgments?"</em></p>
+                    <p>This connects to Chapter 6's core insight: systems are invisible, so outcomes feel personal. Students now have language to explain this.</p>
+                    
+                    <h4>6. The Power of Examples</h4>
+                    <p><em>"Which concepts were almost impossible to explain without a concrete example?"</em></p>
+                    <p>This reinforces that abstract ideas need concrete anchors. Good teaching (and good explaining) uses examples.</p>
+                </div>
+            </div>
+            
+            <!-- Assessment Section -->
+            <div class="section" id="assessment">
+                <div class="section-header">
+                    <span>Assessment</span>
+                </div>
+                <div class="section-content">
+                    <h3>Field Journal Rubric (1-2-3-4 Mastery Scale)</h3>
+                    <p>Assessment focuses on reflection quality, not explanation quality. The learning happened in the activity; the field journal captures the meta-learning.</p>
+                    
+                    <table class="rubric-table">
+                        <tr>
+                            <th>Score</th>
+                            <th>Description</th>
+                        </tr>
+                        <tr>
+                            <td><strong>4 - Exceeds</strong></td>
+                            <td>Reflections show deep engagement with the calibration process. Student identifies specific gaps, describes the experience of struggle productively, and connects the activity to future learning or real-world application.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3 - Meets</strong></td>
+                            <td>Reflections address all prompts with specificity. Student identifies at least one gap between internal understanding and external explanation. Reflection shows genuine engagement with the experience.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2 - Approaching</strong></td>
+                            <td>Reflections are present but generic. Student may say "it was hard" without identifying what specifically was hard. Limited engagement with the calibration concept.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>1 - Beginning</strong></td>
+                            <td>Minimal effort. Reflections are incomplete or do not engage with the prompts meaningfully.</td>
+                        </tr>
+                    </table>
+                    
+                    <div class="tip-box">
+                        <h4>Sample Strong Response (Prompt 1)</h4>
+                        <p><em>"I chose to explain feedback loops. In my head, I understood it—AI output becomes training data, which shapes future output, which becomes more training data. A cycle. But when I tried to explain it to my partner, I realized I didn't have a good example. I kept saying 'the system reinforces itself' but she asked 'reinforces what?' and I got stuck. The gap wasn't in understanding the concept—it was in making it concrete. When I rewrote my explanation, I used the example of a recommendation algorithm that keeps showing you more of what you already clicked on, which made way more sense."</em></p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Common Challenges Section -->
+            <div class="section" id="challenges">
+                <div class="section-header">
+                    <span>Common Challenges & Solutions</span>
+                </div>
+                <div class="section-content">
+                    <h4>Challenge: "I don't know any of these concepts"</h4>
+                    <p><strong>Response:</strong> "Pick the one that feels most familiar, even if you're not sure. You might surprise yourself. And if you get stuck, that's useful information too—now you know what to review."</p>
+                    
+                    <h4>Challenge: Student reads from notes during partner practice</h4>
+                    <p><strong>Response:</strong> Gently remind them that the point is retrieval without notes. "I know it feels scary, but the struggle is the learning. Put the notes away and just try. Your partner will help."</p>
+                    
+                    <h4>Challenge: Partner doesn't interrupt / is too polite</h4>
+                    <p><strong>Response:</strong> "Your job as listener is to be genuinely confused when you're confused. If you pretend to understand, you're not helping your partner learn. Ask the dumb questions—they're the most useful."</p>
+                    
+                    <h4>Challenge: Students finish partner practice very quickly</h4>
+                    <p><strong>Response:</strong> Probe for depth. "Did you find any gaps? Where did the explanation get vague? Try explaining a second concept." Or: "Switch and have the listener explain the same concept—see if they explain it differently."</p>
+                    
+                    <h4>Challenge: Student is anxious about being wrong</h4>
+                    <p><strong>Response:</strong> "Being wrong is the point. When you discover you don't know something as well as you thought, that's the moment learning happens. This is the safest place to find your gaps—way better than finding them on the exam."</p>
+                    
+                    <h4>Challenge: Not enough time for class discussion</h4>
+                    <p><strong>Response:</strong> Protect partner practice time. If discussion gets cut short, have students respond to discussion questions in their field journals instead. The reflection is more important than the public discussion.</p>
+                </div>
+            </div>
+            
+            <!-- Connections Section -->
+            <div class="section" id="connections">
+                <div class="section-header">
+                    <span>Connections</span>
+                </div>
+                <div class="section-content">
+                    <h3>Connection to Unit C Exam</h3>
+                    <p>This lesson is the final lesson before the Chapters 5-6 exam. The activity serves as authentic review: students identify their gaps while there's still time to address them. In the closing, you might say:</p>
+                    <div class="script-box">
+                        <span class="script-label">SUGGESTED CLOSING:</span>
+                        "The gaps you discovered today? Those are exactly what to focus on before the exam. You now know what you actually know—and what you need to review. That's valuable information."
+                    </div>
+                    
+                    <h3>Connection to Learning Science</h3>
+                    <p>This lesson enacts principles from <em>Make It Stick</em>:</p>
+                    <ul>
+                        <li><strong>Retrieval Practice:</strong> Explaining without notes forces retrieval from long-term memory</li>
+                        <li><strong>Generation:</strong> Producing explanations (not just recognizing them) deepens learning</li>
+                        <li><strong>Calibration:</strong> Partner feedback reveals gaps between perceived and actual understanding</li>
+                        <li><strong>Elaboration:</strong> Connecting concepts to concrete examples builds stronger memory</li>
+                    </ul>
+                    
+                    <h3>Connection to Real-World Application</h3>
+                    <p>Section F of the student lesson ("Where This Understanding Lives") frames the practical value: students don't need to become AI evangelists, but they can offer small explanations when someone is confused by an algorithmic experience. This grounds the entire chapter in everyday utility.</p>
+                </div>
+            </div>
+            
+            <!-- Looking Ahead Section -->
+            <div class="section" id="looking-ahead">
+                <div class="section-header">
+                    <span>Looking Ahead</span>
+                </div>
+                <div class="section-content">
+                    <h3>What Comes Next</h3>
+                    <p>After this lesson:</p>
+                    <ul>
+                        <li><strong>Unit C Exam:</strong> Covering Chapters 5 and 6</li>
+                        <li><strong>Chapter 7:</strong> Shifts focus to creative and practical uses of AI</li>
+                    </ul>
+                    
+                    <p>The consolidation work students did today will pay dividends on the exam—not because they "studied" in the traditional sense, but because they discovered and addressed their gaps through active retrieval and articulation.</p>
+                    
+                    <div class="highlight-box">
+                        <h4>The Bigger Picture</h4>
+                        <p>This lesson teaches students how to learn—not just AI concepts, but anything. The consolidation process (output, struggle, calibration, revision) applies to every subject. Consider making this explicit as you close the lesson: "What you did today works for any class you'll ever take."</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Footer -->
+            <div class="footer">
+                <p><strong>Lesson 6.8: You Know More Than You Think</strong></p>
+                <p>Understanding AI | Chapter 6: AI Decisions About People</p>
+                <p>Discussion Day (Celebration) | 50 minutes</p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Toggle section collapse
+        document.querySelectorAll('.section-header').forEach(header => {
+            header.addEventListener('click', () => {
+                header.parentElement.classList.toggle('collapsed');
+            });
+        });
+        
+        // Smooth scroll for navigation
+        document.querySelectorAll('.nav-btn[href^="#"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
